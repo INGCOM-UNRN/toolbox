@@ -1,11 +1,20 @@
 [perfiles]
 estudiante = "Herramientas de uso diario de los estudiantes (MANUAL_ESTUDIANTE.md)."
-python-estudiante = "Herramientas para estudiantes de Python sin requerir gcc ni valgrind."
-java-estudiante = "Herramientas para estudiantes de Java sin requerir gcc ni valgrind."
 analisis = "Satélites de análisis de C que orquesta ripley."
 docente = "Corrección, evaluación y gestión de la cursada."
 contenido = "Producción de material: apunte, ejercicios, exámenes y bancos de preguntas."
 aula = "Clases (Google Meet y Slides) y exámenes supervisados."
+
+[[repo]]
+nombre = "esper"
+url = "https://github.com/INGCOM-UNRN-P1/esper"
+tipo = "cli"
+paquete = "esper"
+ejecutables = ["esper"]
+perfiles = ["analisis"]
+plugin_ripley = "gcc_explainer"
+sistema = ["gcc"]
+estado = "retirado"
 
 [[repo]]
 nombre = "dredd"
@@ -17,6 +26,27 @@ ejecutables = ["dredd"]
 extras = ["ecosistema"]
 perfiles = ["docente"]
 sistema = ["gcc", "git", "bwrap"]
+estado = "activo"
+
+[[repo]]
+nombre = "keymaker"
+url = "https://github.com/INGCOM-UNRN-P1/keymaker"
+tipo = "cli"
+paquete = "keymaker"
+ejecutables = ["keymaker"]
+perfiles = ["docente"]
+sistema = []
+estado = "retirado"
+
+[[repo]]
+nombre = "uatu-tools"
+carpeta = "docente/supervisión/uatu-tools"
+url = "https://github.com/INGCOM-UNRN/uatu-tools"
+tipo = "cli"
+paquete = "uatu-tools"
+ejecutables = ["uatu-audit", "uatu-admin"]
+perfiles = ["docente", "aula"]
+sistema = ["git"]
 estado = "activo"
 
 [[repo]]
@@ -91,6 +121,28 @@ sistema = []
 estado = "activo"
 
 [[repo]]
+nombre = "meet-tools"
+carpeta = "docente/administracion/meet-tools"
+url = "https://github.com/INGCOM-UNRN/meet-tools"
+tipo = "cli"
+paquete = "meet-tools"
+ejecutables = ["meet-tools"]
+perfiles = ["aula"]
+sistema = []
+estado = "activo"
+
+[[repo]]
+nombre = "slide-tools"
+carpeta = "docente/administracion/slide-tools"
+url = "https://github.com/INGCOM-UNRN/slides-tools"
+tipo = "cli"
+paquete = "slide-tools"
+ejecutables = ["slide-tools"]
+perfiles = ["aula"]
+sistema = []
+estado = "activo"
+
+[[repo]]
 nombre = "mother"
 carpeta = "comun/gestion/mother"
 url = "https://github.com/INGCOM-UNRN/mother"
@@ -127,12 +179,96 @@ perfiles = ["aula"]
 estado = "activo"
 
 [[repo]]
+nombre = "uatu"
+carpeta = "docente/supervisión/uatu"
+url = "https://github.com/INGCOM-UNRN/uatu"
+tipo = "extension-vscode"
+perfiles = ["aula"]
+estado = "activo"
+
+[[repo]]
+nombre = "uatu-demo"
+carpeta = "docente/supervisión/uatu-demo"
+url = "https://github.com/INGCOM-UNRN/uatu-demo"
+tipo = "ejemplo"
+perfiles = ["aula"]
+estado = "activo"
+
+[[repo]]
+nombre = "grid"
+url = "https://github.com/INGCOM-UNRN-P1/grid"
+tipo = "extension-vscode"
+perfiles = ["aula"]
+estado = "retirado"
+
+[[repo]]
 nombre = "entorno"
 carpeta = "comun/entorno/entorno"
 url = "https://github.com/INGCOM-UNRN/entorno"
 tipo = "entorno"
 perfiles = ["estudiante"]
 estado = "activo"
+
+[[repo]]
+nombre = "treadstone"
+carpeta = "c/librerias/treadstone"
+url = "https://github.com/INGCOM-UNRN-P1/treadstone"
+tipo = "libreria-c"
+perfiles = ["estudiante"]
+estado = "activo"
+
+[[repo]]
+nombre = "bitmaps"
+carpeta = "c/librerias/bitmaps"
+url = "https://github.com/INGCOM-UNRN-P1/bitmaps"
+tipo = "libreria-c"
+perfiles = ["estudiante"]
+estado = "activo"
+
+[[repo]]
+nombre = "sonido"
+carpeta = "c/librerias/sonido"
+url = "https://github.com/INGCOM-UNRN-P1/sonido"
+tipo = "libreria-c"
+perfiles = ["estudiante"]
+estado = "activo"
+
+[[repo]]
+nombre = "gestion"
+carpeta = "docente/administracion/gestion"
+url = "https://github.com/INGCOM-UNRN/gestion"
+tipo = "apps-script"
+perfiles = ["docente"]
+estado = "activo"
+
+[[repo]]
+nombre = "puppetmaster"
+url = "https://github.com/martinvilu/puppetmaster"
+tipo = "android"
+perfiles = []
+estado = "ajeno"
+
+[[repo]]
+nombre = "enunciados"
+carpeta = "c/contenido/enunciados"
+url = "https://github.com/INGCOM-UNRN-P1/enunciados"
+tipo = "contenido"
+perfiles = ["contenido", "docente"]
+estado = "activo"
+
+[[repo]]
+nombre = "proctorexam"
+carpeta = "docente/supervisión/proctorexam"
+tipo = "especificacion"
+perfiles = ["aula", "docente"]
+estado = "sin-publicar"
+
+[[repo]]
+nombre = "walter"
+carpeta = "docente/contenidos/walter"
+tipo = "extension-vscode"
+perfiles = ["contenido", "docente"]
+estado = "sin-publicar"
 
 [[repo]]
 nombre = "ingreso-apunte"
@@ -174,7 +310,7 @@ tipo = "cli"
 paquete = "ripley-py"
 ejecutables = ["ripley-py", "daedalus-py", "hal-py", "spunkmeyer-py", "kaneda-py"]
 plugin_ripley = "python"
-perfiles = ["estudiante", "python-estudiante", "analisis", "docente"]
+perfiles = ["estudiante", "analisis", "docente"]
 estado = "activo"
 
 [[repo]]
@@ -187,6 +323,38 @@ ejecutables = ["dibu"]
 perfiles = ["contenido"]
 sistema = ["cargo"]
 estado = "activo"
+
+[[repo]]
+nombre = "dibu-myst"
+carpeta = "docente/contenidos/dibu-myst"
+url = "https://github.com/INGCOM-UNRN/dibu-myst"
+tipo = "documentacion"
+perfiles = ["contenido"]
+estado = "ajeno"
+
+[[repo]]
+nombre = "dibu-typst"
+carpeta = "docente/contenidos/dibu-typst"
+url = "https://github.com/INGCOM-UNRN/dibu-typst"
+tipo = "documentacion"
+perfiles = ["contenido"]
+estado = "ajeno"
+
+[[repo]]
+nombre = "dibu-web"
+carpeta = "docente/contenidos/dibu-web"
+url = "https://github.com/INGCOM-UNRN/dibu-web"
+tipo = "documentacion"
+perfiles = ["contenido"]
+estado = "ajeno"
+
+[[repo]]
+nombre = "plantuml-myst"
+carpeta = "docente/contenidos/plantuml-myst"
+url = "https://github.com/INGCOM-UNRN/plantuml-myst"
+tipo = "documentacion"
+perfiles = ["contenido"]
+estado = "ajeno"
 
 [[repo]]
 nombre = "examenes-python"
@@ -250,3 +418,35 @@ url = "https://github.com/INGCOM-UNRN/toolbox"
 tipo = "contenido"
 perfiles = ["docente"]
 estado = "activo"
+
+[[repo]]
+nombre = "ingcom-unrn-portal"
+carpeta = "comun/contenido/INGCOM-UNRN.github.io"
+url = "https://github.com/INGCOM-UNRN/INGCOM-UNRN.github.io"
+tipo = "documentacion"
+perfiles = []
+estado = "ajeno"
+
+[[repo]]
+nombre = "preguntas-bash"
+carpeta = "extension/contenido/preguntas_bash"
+url = "https://github.com/INGCOM-UNRN/preguntas-bash"
+tipo = "contenido"
+perfiles = ["contenido"]
+estado = "sin-publicar"
+
+[[repo]]
+nombre = "preguntas-git"
+carpeta = "extension/contenido/preguntas_git"
+url = "https://github.com/INGCOM-UNRN/preguntas-git"
+tipo = "contenido"
+perfiles = ["contenido"]
+estado = "sin-publicar"
+
+[[repo]]
+nombre = "cursos"
+carpeta = "extension/contenido/cursos"
+url = "https://github.com/martinvilu/cursos"
+tipo = "contenido"
+perfiles = []
+estado = "ajeno"
