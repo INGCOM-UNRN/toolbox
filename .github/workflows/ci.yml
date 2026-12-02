@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  manifiesto:
+    name: Validar ecosistema.toml con mother
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar mother desde git
+        run: uv tool install git+https://github.com/INGCOM-UNRN/mother
+
+      - name: Validar manifiesto
+        run: |
+          mother --manifiesto ecosistema.toml listar --todo
+          mother --manifiesto ecosistema.toml auditar --json
