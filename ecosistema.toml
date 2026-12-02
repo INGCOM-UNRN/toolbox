@@ -409,7 +409,7 @@ carpeta = "python/documentacion/manual-herramientas-py"
 url = "https://github.com/INGCOM-UNRN/manual-herramientas-py"
 tipo = "documentacion"
 perfiles = ["contenido"]
-estado = "sin-publicar"
+estado = "activo"
 
 [[repo]]
 nombre = "toolbox"
