@@ -22,5 +22,5 @@ jobs:
 
       - name: Validar manifiesto
         run: |
-          mother --manifiesto ecosistema.toml listar --todo
+          mother --manifiesto ecosistema.toml listar
           mother --manifiesto ecosistema.toml auditar --json
